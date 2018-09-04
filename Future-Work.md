@@ -1,5 +1,17 @@
 STL has been developed using MATLAB 2018bPRE under MacOS High Sierra.
 
+# Short-term things to fix
+
+1. Can't make `dlsym` work to find the address of entry points under Linux.  Surprisingly it works simply for MacOS.  Have to `popen` a call to `nm` which is pretty horrible.
+2. Deployment to Raspberry Pi is still a mess.  PackNGo doesn't include the source files from the `stl` folder.  `examples/threads` has a Makefile that works once all the files are in place, see comments in that file.
+3. PackNGo puts a critical include file `tmwtypes.h` in a folder whose name is host OS specific, for MacOS, that's `MATLAB_R2018b.app`.  Makes it hard to create a generic Makefile.
+4. The timer code compiles under Linux now but hasn't been tested.
+5. Web server is starting to take shape.  GET with templates works.  Next steps are returning arbitrary data, retrieving GET arguments and handling POST requests.  See design and install details on this wiki.
+6. Put all the individual STL functions into a single class as static methods.  That gives what looks like a package namespace, eg. stl.log().  This is already done for webserver API. Packages are not supported by Coder.
+7. Put the webserver into its own thread called 'WEB'
+
+# Longer term
+
 Future development possibilities include:
 
 1. Thread priority
