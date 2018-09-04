@@ -23,7 +23,8 @@ The template engine takes the name of a template file, a list of name/value pair
 
 ## JSON engine
 
-not yet chosen
+not yet chosen.  MATLAB Coder does not support code generation for jsonencode/decode.
+[This one](https://github.com/DaveGamble/cJSON) looks promising, single file, and active.
 
 # Installing the packages
 
