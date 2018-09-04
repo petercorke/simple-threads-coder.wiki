@@ -27,6 +27,17 @@ The switch statement handles the particular URLs that are requested on the webse
 * `/alice` sends the contents of the template file `templates/alice.html` and does the substitutions defined by the struct `vals`.  The template variable `a` is replaced with `1` and son on
 * `/duck` [not implemented yet] will return the contents of the data file with the MIME type `image/jpg` which will be rendered in the web browser.
 
-If this is running on the same machine as the web browser, we can access it at `localhost` so the web page for `localhost:8080/alice` is:
+If this is running on the same machine as the web browser, we can access it at `localhost`. The page `alice` has the URL `localhost:8080/alice`.  The template file is 
+
+```html
+<html>
+<body>
+<p>This is a test page</p>
+<p>a = <TMPL_VAR name="a"></p>
+<p>b = <TMPL_VAR name="b"></p>
+</body>
+</html>
+```
+and the resulting web page shows how the the template substitution, the `TMPL_VAR` tags, have worked.
 
 ![web page for /alice](https://github.com/petercorke/simple-threads-coder/blob/master/doc/alice.png)
