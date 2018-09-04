@@ -24,7 +24,7 @@ function myserver()   % called on every page request
 The switch statement handles the particular URLs that are requested on the webserver:
 * `/` just sends simple text to the web browser
 * `/bob` sends an HTML formatted string to the web browser
-* `/alice` sends the contents of the template file `templates/alice.html` and does the substitutions defined by the struct `vals`.  The template variable `a` is replaced with `1` and son on
+* `/alice` sends the contents of the template file `templates/alice.html` and does the substitutions defined by the struct `vals`.  The template variable `a` is replaced with `1` and so on.  The numeric values are converted to strings using `num2str` which will convert a row-vector to a space separated sequence of numbers.
 * `/duck` [not implemented yet] will return the contents of the data file with the MIME type `image/jpg` which will be rendered in the web browser.
 
 If this is running on the same machine as the web browser, we can access it at `localhost`. The page `alice` has the URL `localhost:8080/alice`.  The template file is 
