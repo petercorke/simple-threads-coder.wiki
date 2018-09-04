@@ -91,5 +91,46 @@ Object | Handle range | Comment|
 
 An error is thrown if attempting to allocate, at any one time, more objects than the current maximum.
 
+## main.c
+
+The C-language main function is provided by `stl/main.c` which performs some initialization and then calls `user.m`.
+
+## Command line arguments
+
+```shellsession
+% ./user bob alice 123.5
+```
+
+Command line arguments are not passed through to `user` but are kept by STL and made available via functions.
+
+`argc` returns the number of arguments, always one or more. In the example above it will return 4.
+
+`argv(i)` returns the i'th argument _as a string_.  i=0 gives the name of the command, and the maximum value of i is one less than the value returned by `argc`.  In the example above `argv(0) = './user'` which is the command used to invoke the program, and `argv(3) = '123.5'`.
+
+
+## Debugging
+
+Detailed logging of all events to the log channel can be enabled.
+
+```matlab
+stldebug(true)
+```
+
+Events include object creation, thread launch and exit, semaphore post and wait, mutex lock and unlock. Each entry lists the date and time (to &mu;s precision) and the name of the thread that was executing.
+
+An example log file enabled by debugging is:
+
+```shellsession
+2018-08-27 09:25:02.480656 [thread2] hello from thread2, id #2
+2018-08-27 09:25:03.479300 [user] cancelling thread #2 <thread2>
+2018-08-27 09:25:03.479371 [user] waiting for thread #2 <thread2>
+2018-08-27 09:25:03.479435 [user] thread complete #2 <thread2>
+2018-08-27 09:25:05.479844 [user] creating semaphore #0 <sem1>
+2018-08-27 09:25:05.479977 [user] sem id 0
+2018-08-27 09:25:06.481025 [user] thread id 1
+2018-08-27 09:25:06.481079 [thread3] starting posix thread <thread3> (0xA162220)
+2018-08-27 09:25:06.481109 [thread3] waiting for semaphore #0 <sem1>
+```
+
 
 
