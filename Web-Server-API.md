@@ -41,20 +41,20 @@ The page `bob` has the URL `localhost:8080/bob` and demonstrates how GET argumen
 
 A request to the URL `localhost:8080/bob` generates the following log:
 ```text
-2018-09-05 08:49:41.514573 [user] web: GET request for URL /bob using HTTP/1.1
-2018-09-05 08:49:41.514599 [user] in /bob
+2018-09-05 08:49:41.514573 [WEB] web: GET request for URL /bob using HTTP/1.1
+2018-09-05 08:49:41.514599 [WEB] in /bob
 ```
 
 A request to the URL `localhost:8080/bob?a=56` generates the following log:
-2018-09-05 08:49:46.763896 [user] web: GET request for URL /bob using HTTP/1.1
-2018-09-05 08:49:46.763931 [user] in /bob
-2018-09-05 08:49:46.763936 [user] a = 56
+2018-09-05 08:49:46.763896 [WEB] web: GET request for URL /bob using HTTP/1.1
+2018-09-05 08:49:46.763931 [WEB] in /bob
+2018-09-05 08:49:46.763936 [WEB] a = 56
 
 A request to the URL `localhost:8080/bob?a=hello` generates the following log:
 ```text
-2018-09-05 08:49:54.570648 [user] web: GET request for URL /bob using HTTP/1.1
-2018-09-05 08:49:54.570674 [user] in /bob
-2018-09-05 08:49:54.570679 [user] a = hello
+2018-09-05 08:49:54.570648 [WEB] web: GET request for URL /bob using HTTP/1.1
+2018-09-05 08:49:54.570674 [WEB] in /bob
+2018-09-05 08:49:54.570679 [WEB] a = hello
 ```
 Note that the GET arguments are always strings. You can convert to numerical form using `str2num` which will return `[]` is the string is non-numeric.
 
