@@ -35,9 +35,11 @@ We will assume that the packages above are installed in a folder called `contrib
 
 ## Installing libmicrohttpd
 
-We will do a local build and install.
+We will build from source and do a local install.  Note that the actual version (0.9.59 as per below) will change over time, so update the version as apppropriate
 Get the source code and unpack it
 ```shell
+% wget https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-latest.tar.gz
+% tar zxvf libmicrohttpd-latest.tar.gz
 % cd libmicrohttpd-0.9.59
 % ./configure --prefix=ABSOLUTE_PATH_TO_CONTRIB
 % make install
@@ -47,6 +49,8 @@ Get the source code and unpack it
 
 Get the source code and unpack it
 ```shell
+% wget https://sourceforge.net/projects/libctemplate/files/latest/download -O libctemplate.tar
+% tar xf libctemplate.tar
 % cd ctemplate-1.0
 % make
 % cp libctemplate.a PATH_TO_CONTRIB
