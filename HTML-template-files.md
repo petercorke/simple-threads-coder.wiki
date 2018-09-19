@@ -3,13 +3,8 @@ The templating is handled by [libctemplate](http://libctemplate.sourceforge.net)
 ## Value substitution
 
 ```html
-<html>
-<body>
-<p>This is a test page</p>
 <p>a = <TMPL_VAR name="a"></p>
 <p>b = <TMPL_VAR name="b"></p>
-</body>
-</html>
 ```
 
 Values are strings.  The `webserver.template()` function converts numeric values to strings automatically and with a default format.  A row vector will be converted to a comma separated list.
@@ -18,7 +13,7 @@ Values are strings.  The `webserver.template()` function converts numeric values
 
 ```html
 <TMPL_IF name="a">
-<p>a is exists in the structure.</p>
+    <p>a is exists in the structure.</p>
 </TMPL_IF>
 ```
 displays the program if the variable `a` in the structure passed to `webserver.template()`, exists and has a non-null value.
