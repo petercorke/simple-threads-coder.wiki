@@ -1,4 +1,6 @@
-The templating is handled by [libctemplate](http://libctemplate.sourceforge.net).   The capabilities that are supported in STL include:
+The templating is achieved using [C Template Library 1.0](http://libctemplate.sourceforge.net), by Stephen C. Losen, University of Virginia. 
+
+Full [documentation is here](http://libctemplate.sourceforge.net/doc.html) but only a subset of capability is supported by STL as detailed below.  In particular, loops are not supported.
 
 ## Value substitution
 
