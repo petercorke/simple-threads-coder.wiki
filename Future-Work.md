@@ -19,14 +19,14 @@ Shorter term fixes needed:
 
 Shorter term fixes needed:
 
-1. The timer code compiles under Linux now but hasn't been tested.
+1. ~~The timer code compiles under Linux now but hasn't been tested.~~
 1. Can't make `dlsym` work to find the address of entry points under Linux.  Surprisingly it works simply for MacOS.  Have to `popen` a call to `nm` which is pretty horrible.
-2. Put all the individual STL functions into a single class as static methods.  That gives what looks like a package namespace, eg. stl.log().  This is already done for webserver API. Packages are not supported by Coder.
+2. ~~Put all the individual STL functions into a single class as static methods.  That gives what looks like a package namespace, eg. stl.log().  This is already done for webserver API. Packages are not supported by Coder.~~
 
 Future development possibilities include:
 1. Thread priority
 2. Better handling of globals, ideally could pass structs as arguments to threads
-3. Passing more complex arguments to threads, eg. structs
+3. ~~Passing more complex arguments to threads, eg. structs~~
 4. Add condition variables as an additional synchronization mechanism
 5. Support thread cancelation points
 6. Support thread exit, and getting that return value to the output of `thread_join`
@@ -38,6 +38,5 @@ Future development possibilities include:
 11. Turn off warnings about infinite loops
 12. Put multiple thread definitions in the one file
 13. Functions to control debug level
-
 
 Some of these will likely bang up against limitations in MATLAB Coder and will not be achievable, eg. JSON functions do not (yet) support code generation.
