@@ -1,6 +1,10 @@
 The templating is achieved using [C Template Library 1.0](http://libctemplate.sourceforge.net), by Stephen C. Losen, University of Virginia. 
 
-Full [documentation is here](http://libctemplate.sourceforge.net/doc.html) but only a subset of capability is supported by STL as detailed below.  In particular, loops are not supported.
+Full [documentation is here](http://libctemplate.sourceforge.net/doc.html) but only a subset of capability is supported by STL as detailed below.  In particular, CTemplate loops are not supported.
+
+CTemplate does not provide inheritance, but you can use the include capability to bring in common header and footer code. 
+
+You can (and should) use CSS files to make your pages look nice and make it easier to change appearance by editing just the CSS files rather than every web page.
 
 ## Value substitution
 
